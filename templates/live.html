@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Object Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .detection-box {
+            position: absolute;
+            border: 3px solid #4f46e5;
+            border-radius: 4px;
+            background-color: rgba(79, 70, 229, 0.2);
+            pointer-events: none;
+        }
+        .detection-label {
+            position: absolute;
+            color: white;
+            background-color: rgba(79, 70, 229, 0.8);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .fps-counter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+            z-index: 100;
+        }
+        .detection-stats {
+            position: absolute;
+            top: 40px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .detection-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .detection-item:last-child {
+            border-bottom: none;
+        }
+        .detection-count {
+            font-weight: bold;
+            color: #a5b4fc;
+        }
+        .video-container {
+            position: relative;
+            display: inline-block;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        #video {
+            display: none;
+        }
+        #canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            background-color: #000;
+        }
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 100;
+        }
+        .btn {
+            background: rgba(79, 70, 229, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn:hover {
+            background: rgba(79, 70, 229, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .btn i {
+            font-size: 20px;
+        }
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.8);
+        }
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 1);
+        }
+        .btn-success {
+            background: rgba(16, 185, 129, 0.8);
+        }
+        .btn-success:hover {
+            background: rgba(16, 185, 129, 1);
+        }
+        .detection-stats::-webkit-scrollbar {
+            width: 6px;
+        }
+        .detection-stats::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        .detection-stats::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+        .detection-stats::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        @media (max-width: 640px) {
+            .controls {
+                bottom: 10px;
+            }
+            .btn {
+                width: 40px;
+                height: 40px;
+            }
+            .btn i {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Real-Time Object Detection</h1>
+            <p class="text-gray-600">Powered by YOLO and WebRTC</p>
+        </div>
+
+        <div class="flex justify-center">
+            <div class="video-container relative">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div id="fps" class="fps-counter">FPS: 0</div>
+                <div id="detectionStats" class="detection-stats">
+                    <div class="text-center text-gray-300 py-2">Detected Objects</div>
+                    <div id="detectionList"></div>
+                </div>
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-success" title="Start Camera">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger" title="Stop Camera">
+                        <i class="fas fa-stop"></i>
+                    </button>
+                    <button id="captureBtn" class="btn" title="Take Snapshot">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button id="fullscreenBtn" class="btn" title="Toggle Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800">Detection Statistics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-sm text-gray-500">Total Objects Detected</div>
+                    <div id="totalDetections" class="text-2xl font-bold text-indigo-600">0</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-sm text-gray-500">Unique Classes</div>
+                    <div id="uniqueClasses" class="text-2xl font-bold text-indigo-600">0</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-sm text-gray-500">Average Confidence</div>
+                    <div id="avgConfidence" class="text-2xl font-bold text-indigo-600">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let frameCount = 0;
+        let lastFpsUpdate = 0;
+        let lastFrameTime = 0;
+        let fps = 0;
+        let animationId = null;
+        let isStreaming = false;
+        let mediaStream = null;
+        let ws = null;
+        let detectionData = null;
+        let cameraError = false;
+        const detectionHistory = [];
+        const classColors = {};
+        const colorPalette = [
+            '#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
+            '#ec4899', '#14b8a6', '#f97316', '#06b6d4', '#a855f7'
+        ];
+
+        // Initialize WebSocket connection
+        function initWebSocket() {
+            // Close existing connection if any
+            if (ws) {
+                try {
+                    ws.close();
+                } catch (e) {
+                    console.warn('Error closing existing WebSocket:', e);
+                }
+            }
+
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            // Use the current hostname and next port number for WebSocket
+            const wsHost = window.location.hostname;
+            const currentPort = window.location.port || (window.location.protocol === 'https:' ? 443 : 80);
+            const wsPort = String(parseInt(currentPort) + 1); // Use next port for WebSocket
+            const wsUrl = `${protocol}//${wsHost}:${wsPort}`;
+            
+            console.log('Connecting to WebSocket:', wsUrl);
+            
+            try {
+                ws = new WebSocket(wsUrl);
+                
+                ws.onopen = () => {
+                    console.log('WebSocket connected');
+                    updateConnectionStatus(true);
+                    // Request initial detection data
+                    ws.send(JSON.stringify({ type: 'get_detections' }));
+                };
+
+                ws.onerror = (error) => {
+                    console.error('WebSocket error:', error);
+                    alert('Failed to connect to the detection server. Please try again later.');
+                };
+
+                ws.onclose = () => {
+                    console.log('WebSocket disconnected');
+                    updateConnectionStatus(false);
+                };
+
+                ws.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        detectionHistory.push(data);
+                        
+                        // Keep only the last 100 detections to prevent memory issues
+                        if (detectionHistory.length > 100) {
+                            detectionHistory.shift();
+                        }
+                        
+                    } catch (error) {
+                        console.error('Error parsing WebSocket message:', error);
+                    }
+                };
+            } catch (error) {
+                console.error('Error initializing WebSocket:', error);
+            }
+        }
+
+        // Update connection status in the UI
+        function updateConnectionStatus(connected, message = '') {
+            const statusElement = document.getElementById('connectionStatus');
+            if (statusElement) {
+                statusElement.textContent = connected ? 'Connected' : 'Disconnected';
+                statusElement.className = connected ? 'text-green-600' : 'text-red-600';
+                if (message) {
+                    console.log(connected ? 'Connected:' : 'Disconnected:', message);
+                }
+            }
+        }
+
+        // Start camera stream
+        async function startCamera() {
+            // Reset error state
+            cameraError = false;
+            updateButtonStates(false);
+            
+            try {
+                // First check if we have media devices access
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error('getUserMedia is not supported in this browser');
+                }
+
+                // Set up camera constraints
+                const constraints = {
+                    video: {
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 },
+                        facingMode: { ideal: 'environment' },
+                        frameRate: { ideal: 30, max: 30 }
+                    },
+                    audio: false
+                };
+                
+                console.log('Requesting camera with constraints:', constraints);
+                
+                // Try to get media stream
+                mediaStream = await navigator.mediaDevices.getUserMedia(constraints)
+                    .catch(async (err) => {
+                        console.warn('Error with environment camera, trying user-facing camera...', err);
+                        // Try with user-facing camera if environment camera fails
+                        constraints.video.facingMode = { ideal: 'user' };
+                        return navigator.mediaDevices.getUserMedia(constraints);
+                    });
+                
+                console.log('Got media stream:', mediaStream);
+                
+                video.srcObject = mediaStream;
+                
+                video.onloadedmetadata = () => {
+                    // Set canvas size to match video
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    video.play();
+                    isStreaming = true;
+                    cameraError = false;
+                    updateButtonStates(true);
+                    processFrame();
+                };
+                
+                video.onerror = () => {
+                    console.error('Video error occurred');
+                    cameraError = true;
+                    updateButtonStates(false);
+                    alert('Error: Could not access camera. Please check permissions and try again.');
+                };
+                
+                // Initialize WebSocket connection when camera starts
+                initWebSocket();
+                
+            } catch (err) {
+                console.error('Error accessing camera:', err);
+                cameraError = true;
+                updateButtonStates(false);
+                
+                // Show user-friendly error message
+                let errorMessage = 'Error accessing camera: ';
+                if (err.name === 'NotAllowedError') {
+                    errorMessage += 'Permission denied. Please allow camera access and refresh the page.';
+                } else if (err.name === 'NotFoundError') {
+                    errorMessage += 'No camera found. Please connect a camera and try again.';
+                } else if (err.name === 'NotReadableError') {
+                    errorMessage += 'Camera is already in use by another application.';
+                } else {
+                    errorMessage += err.message;
+                }
+                
+                alert(errorMessage);
+            }
+        }
+
+        function stopCamera() {
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                mediaStream = null;
+            }
+            
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            updateButtonStates(false);
+        }
+
+        function updateButtonStates(isRunning) {
+            document.getElementById('startBtn').disabled = isRunning;
+            document.getElementById('stopBtn').disabled = !isRunning;
+            document.getElementById('captureBtn').disabled = !isRunning;
+        }
+
+        // Process video frames
+        function processFrame(timestamp) {
+            if (!isStreaming || cameraError) {
+                cancelAnimationFrame(animationId);
+                return;
+            }
+            
+            try {
+                // Calculate FPS
+                if (lastFrameTime) {
+                    const delta = timestamp - lastFrameTime;
+                    fps = 1000 / delta;
+                    
+                    // Update FPS display every second
+                    if (timestamp - lastFpsUpdate > 1000) {
+                        document.getElementById('fps-counter').textContent = `${fps.toFixed(1)} FPS`;
+                        lastFpsUpdate = timestamp;
+                    }
+                }
+                lastFrameTime = timestamp;
+                
+                // Check if video is ready
+                if (video.readyState >= video.HAVE_CURRENT_DATA) {
+                    // Set canvas size to match video
+                    if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
+                        canvas.width = video.videoWidth;
+                        canvas.height = video.videoHeight;
+                    }
+                    
+                    // Draw video frame to canvas
+                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                    
+                    // Draw detections if available
+                    if (detectionData) {
+                        drawDetections(detectionData);
+                    }
+                }
+                
+                // Continue processing frames
+                animationId = requestAnimationFrame(processFrame);
+                
+            } catch (err) {
+                console.error('Error in processFrame:', err);
+                cameraError = true;
+                updateButtonStates(false);
+            
+            // Generate a consistent color for each class
+            if (!classColors[det.label]) {
+                const colorIndex = Object.keys(classColors).length % colorPalette.length;
+                classColors[det.label] = colorPalette[colorIndex];
+            const existingBoxes = document.querySelectorAll('.detection-box, .detection-label');
+            existingBoxes.forEach(box => box.remove());
+            
+            // Update statistics
+            updateDetectionStats(detection.detections);
+            
+            // Draw new detections
+            detection.detections.forEach(det => {
+                const x = det.xmin * canvas.width;
+                const y = det.ymin * canvas.height;
+                const width = (det.xmax - det.xmin) * canvas.width;
+                const height = (det.ymax - det.ymin) * canvas.height;
+                const confidence = Math.round(det.score * 100);
+                const label = `${det.label} ${confidence}%`;
+                
+                // Generate a consistent color for each class
+                if (!classColors[det.label]) {
+                    const colorIndex = Object.keys(classColors).length % colorPalette.length;
+                    classColors[det.label] = colorPalette[colorIndex];
+                }
+                const color = classColors[det.label];
+                
+                // Draw bounding box
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 3;
+                ctx.strokeRect(x, y, width, height);
+                
+                // Draw label background
+                ctx.fillStyle = color;
+                const textWidth = ctx.measureText(label).width;
+                const textHeight = 20;
+                ctx.fillRect(x, y - textHeight, textWidth + 10, textHeight);
+                
+                // Draw label text
+                ctx.fillStyle = 'white';
+                ctx.font = '14px Arial';
+                ctx.fillText(label, x + 5, y - 5);
+            });
+        }
+
+        function updateDetectionStats(detections) {
+            // Update total detections
+            totalDetectionsElement.textContent = detections.length;
+            
+            // Count unique classes
+            const uniqueClasses = new Set(detections.map(d => d.label));
+            uniqueClassesElement.textContent = uniqueClasses.size;
+            
+            // Calculate average confidence
+            const avgConfidence = detections.length > 0
+                ? detections.reduce((sum, det) => sum + det.score, 0) / detections.length
+                : 0;
+            avgConfidenceElement.textContent = `${Math.round(avgConfidence * 100)}%`;
+            
+            // Update detection list
+            updateDetectionList(uniqueClasses, detections);
+        }
+
+        function updateDetectionList(uniqueClasses, detections) {
+            detectionList.innerHTML = '';
+            
+            // Count occurrences of each class
+            const classCounts = {};
+            detections.forEach(det => {
+                classCounts[det.label] = (classCounts[det.label] || 0) + 1;
+            });
+            
+            // Sort by count (descending)
+            const sortedClasses = Array.from(uniqueClasses).sort((a, b) => classCounts[b] - classCounts[a]);
+            
+            // Update list
+            sortedClasses.forEach(className => {
+                const count = classCounts[className];
+                const item = document.createElement('div');
+                item.className = 'detection-item';
+                item.innerHTML = `
+                    <span>${className}</span>
+                    <span class="detection-count">${count}</span>
+                `;
+                detectionList.appendChild(item);
+            });
+        }
+
+        function captureImage() {
+            if (!stream) return;
+            
+            // Create a temporary canvas to draw the current frame
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = canvas.height;
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            // Draw the current frame
+            tempCtx.drawImage(video, 0, 0, tempCanvas.width, tempCanvas.height);
+            
+            // Create a download link
+            const link = document.createElement('a');
+            link.download = `detection-${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
+            link.href = tempCanvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                if (canvas.requestFullscreen) {
+                    canvas.requestFullscreen();
+                } else if (canvas.webkitRequestFullscreen) { /* Safari */
+                    canvas.webkitRequestFullscreen();
+                } else if (canvas.msRequestFullscreen) { /* IE11 */
+                    canvas.msRequestFullscreen();
+                }
+                fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) { /* Safari */
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) { /* IE11 */
+                    document.msExitFullscreen();
+                }
+                fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            }
+        }
+
+        /**
+         * Draw detection bounding boxes and labels on the canvas
+         * @param {Array} detections - Array of detection objects with bbox, score, and label
+         */
+        function drawDetections(detections) {
+            if (!detections || !Array.isArray(detections) || detections.length === 0) {
+                return; // No detections to draw
+            }
+
+            // Clear previous detection overlays
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw each detection
+            detections.forEach(detection => {
+                try {
+                    // Skip invalid detections
+                    if (!detection.bbox || detection.bbox.length !== 4 || 
+                        typeof detection.score !== 'number' || !detection.label) {
+                        console.warn('Skipping invalid detection:', detection);
+                        return;
+                    }
+
+                    const [x, y, width, height] = detection.bbox;
+                    const confidence = Math.round(detection.score * 100);
+                    const label = `${detection.label} ${confidence}%`;
+
+                    // Generate a consistent color for each class
+                    if (!classColors[detection.label]) {
+                        const colorIndex = Object.keys(classColors).length % colorPalette.length;
+                        classColors[detection.label] = colorPalette[colorIndex];
+                    }
+                    const color = classColors[detection.label];
+
+                    // Draw bounding box
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x, y, width, height);
+
+                    // Draw label background
+                    ctx.fillStyle = color;
+                    const textWidth = ctx.measureText(label).width;
+                    const textHeight = 16; // Font size + padding
+                    const padding = 4;
+
+                    // Calculate label position (ensure it stays within canvas bounds)
+                    const labelX = Math.max(0, Math.min(x, canvas.width - textWidth - 2 * padding));
+                    const labelY = Math.max(0, y - textHeight - 2);
+
+                    // Draw background for better text visibility
+                    ctx.fillRect(
+                        labelX,
+                        labelY,
+                        textWidth + 2 * padding,
+                        textHeight
+                    );
+
+                    // Draw label text
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '12px Arial';
+                    ctx.textBaseline = 'top';
+                    ctx.fillText(
+                        label,
+                        labelX + padding,
+                        labelY + padding / 2
+                    );
+
+                } catch (error) {
+                    console.error('Error drawing detection:', error, detection);
+                }
+            });
+
+            // Update detection statistics
+            updateDetectionStats(detections);
+        }
+
+        // Handle WebSocket messages
+        ws.onmessage = async (event) => {
+            try {
+                const data = JSON.parse(event.data);
+                
+                // Handle different message types
+                switch (data.type) {
+                    case 'detection':
+                        // Process detection results
+                        if (data.detections && data.detections.length > 0) {
+                            // Convert normalized coordinates to pixel coordinates
+                            const detections = data.detections.map(det => ({
+                                ...det,
+                                bbox: [
+                                    det.xmin * canvas.width,
+                                    det.ymin * canvas.height,
+                                    (det.xmax - det.xmin) * canvas.width,  // width
+                                    (det.ymax - det.ymin) * canvas.height  // height
+                                ],
+                                score: det.score,
+                                class_id: det.label
+                            }));
+                            
+                            // Update UI with detections
+                            drawDetections(detections);
+                            updateDetectionStats(detections);
+                        }
+                        
+                        // Update frame if available
+                        if (data.frame_data) {
+                            const img = new Image();
+                            const binaryFrame = hexToBinary(data.frame_data);
+                            const blob = new Blob([binaryFrame], { type: 'image/jpeg' });
+                            const url = URL.createObjectURL(blob);
+                            
+                            img.onload = () => {
+                                // Update canvas dimensions if needed
+                                if (canvas.width !== img.width || canvas.height !== img.height) {
+                                    canvas.width = img.width;
+                                    canvas.height = img.height;
+                                }
+                                
+                                // Draw the frame
+                                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                                
+                                // Clean up
+                                URL.revokeObjectURL(url);
+                            };
+                            
+                            img.src = url;
+                        }
+                        break;
+                        
+                    case 'connection_ack':
+                        console.log('Connected to WebSocket server:', data.message);
+                        updateStatus('Connected to detection server', 'success');
+                        break;
+                        
+                    case 'server_shutdown':
+                        console.warn('Server is shutting down:', data.message);
+                        updateStatus('Server is shutting down. Please refresh the page to reconnect.', 'error');
+                        break;
+                        
+                    case 'pong':
+                        // Handle pong for keepalive if needed
+                        break;
+                        
+                    default:
+                        console.log('Received unknown message type:', data.type);
+                }
+                
+                // Store in history for debugging/analytics
+                detectionHistory.push(data);
+                if (detectionHistory.length > 100) {
+                    detectionHistory.shift();
+                }
+                
+            } catch (error) {
+                console.error('Error processing WebSocket message:', error);
+            }
+        };
+        
+        // Helper function to convert hex string to binary
+        function hexToBinary(hexString) {
+            const bytes = new Uint8Array(hexString.length / 2);
+            for (let i = 0; i < hexString.length; i += 2) {
+                bytes[i / 2] = parseInt(hexString.substr(i, 2), 16);
+            }
+            return bytes.buffer;
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add status element to the UI
+            const statusDiv = document.createElement('div');
+            statusDiv.id = 'status';
+            statusDiv.className = 'text-center mt-4 text-sm';
+            statusDiv.innerHTML = 'Status: <span id="connectionStatus" class="text-yellow-600">Ready</span>';
+            document.querySelector('.container').appendChild(statusDiv);
+            
+            // Set up button event listeners
+            document.getElementById('startBtn').addEventListener('click', startCamera);
+            document.getElementById('stopBtn').addEventListener('click', stopCamera);
+            document.getElementById('captureBtn').addEventListener('click', captureImage);
+            document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
+            
+            // Initial button states
+            updateButtonStates(false);
+            
+            // Add FPS counter element if it doesn't exist
+            if (!document.getElementById('fps-counter')) {
+                const fpsDiv = document.createElement('div');
+                fpsDiv.id = 'fps-counter';
+                fpsDiv.className = 'fps-counter';
+                fpsDiv.textContent = 'FPS: 0';
+                document.querySelector('.video-container').appendChild(fpsDiv);
+            }
+            
+            console.log('Application initialized');
+        });
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', () => {
+            stopCamera();
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                try {
+                    ws.close();
+                } catch (error) {
+                    console.error('Error closing WebSocket:', error);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

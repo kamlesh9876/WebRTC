@@ -1,0 +1,191 @@
+2025-08-21 21:14:53,404 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 21:14:54,765 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.7.5:5000
+2025-08-21 21:14:54,766 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 21:18:10,204 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 21:18:11,592 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.7.5:5000
+2025-08-21 21:18:11,594 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 21:21:52,673 - __main__ - INFO - Generated QR code for URL: http://192.168.7.5:5000/live
+2025-08-21 21:21:52,931 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 21:21:52] "GET / HTTP/1.1" 200 -
+2025-08-21 21:21:53,324 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 21:21:53] "[33mGET /qr.png HTTP/1.1[0m" 404 -
+2025-08-21 21:29:02,125 - __main__ - INFO - Generated QR code for URL: http://192.168.7.5:5000/live
+2025-08-21 21:29:02,205 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 21:29:02] "GET / HTTP/1.1" 200 -
+2025-08-21 21:30:34,106 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 21:30:34] "GET /live HTTP/1.1" 200 -
+2025-08-21 21:42:07,449 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 21:42:08,880 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.7.5:5000
+2025-08-21 21:42:08,881 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 21:42:08,885 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 21:42:10,067 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 21:42:10,127 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 21:42:10,148 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 21:44:23,758 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 21:44:25,187 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.7.5:5000
+2025-08-21 21:44:25,187 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 21:44:25,191 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 21:44:26,180 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 21:44:26,241 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 21:44:26,256 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 21:45:44,469 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 21:45:44,719 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 21:45:46,573 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 21:45:46,724 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 21:45:46,749 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 21:47:44,483 - __main__ - INFO - Generated QR code for URL: http://127.0.0.1:5000/live
+2025-08-21 21:47:44,558 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 21:47:44] "GET / HTTP/1.1" 200 -
+2025-08-21 21:47:45,205 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 21:47:45] "GET /static/qr.png HTTP/1.1" 200 -
+2025-08-21 21:47:49,015 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 21:47:49] "GET /live HTTP/1.1" 200 -
+2025-08-21 21:48:18,612 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 21:48:18] "GET /live HTTP/1.1" 200 -
+2025-08-21 21:48:23,322 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 21:48:23] "GET /live HTTP/1.1" 200 -
+2025-08-21 21:48:59,748 - werkzeug - INFO - 192.168.7.4 - - [21/Aug/2025 21:48:59] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-21 22:06:18,010 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:06:19,626 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.7.5:5000
+2025-08-21 22:06:19,626 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 22:06:19,631 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:06:21,242 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:06:21,314 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:06:21,345 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:07:28,181 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:07:29,580 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.7.5:5000
+2025-08-21 22:07:29,581 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 22:07:29,586 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:07:30,552 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:07:30,599 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:07:30,612 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:07:40,958 - __main__ - INFO - Generated QR code with URL: http://172.27.160.1:5000/live
+2025-08-21 22:07:41,439 - __main__ - INFO - Generated QR code for URL: http://172.27.160.1:5000/live
+2025-08-21 22:07:41,461 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 22:07:41] "GET / HTTP/1.1" 200 -
+2025-08-21 22:07:42,161 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 22:07:42] "GET /static/qr.png HTTP/1.1" 200 -
+2025-08-21 22:08:09,648 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 22:08:09] "GET /live HTTP/1.1" 200 -
+2025-08-21 22:08:10,563 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 22:08:10] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-21 22:08:11,251 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:08:12,916 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.7.5:5000
+2025-08-21 22:08:12,918 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 22:08:12,924 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:08:14,697 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:08:14,774 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:08:14,791 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:12:41,069 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 22:12:41,555 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:12:43,844 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:12:43,942 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:12:43,980 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:15:03,269 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 22:15:03,558 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:15:05,245 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:15:05,362 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:15:05,381 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:16:52,950 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 22:16:53,142 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:16:54,663 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:16:54,731 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:16:54,742 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:20:29,889 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 22:20:30,197 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:20:31,754 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:20:31,866 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:20:31,887 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:21:00,983 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:21:02,362 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.7.5:5000
+2025-08-21 22:21:02,363 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 22:21:02,367 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:21:03,371 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:21:03,418 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:21:03,427 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:22:40,848 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 22:22:40] "GET /live HTTP/1.1" 200 -
+2025-08-21 22:22:50,150 - __main__ - INFO - Generated QR code with URL: http://172.27.160.1:5000/live
+2025-08-21 22:22:50,268 - __main__ - INFO - Generated QR code for URL: http://172.27.160.1:5000/live
+2025-08-21 22:22:50,278 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 22:22:50] "GET / HTTP/1.1" 200 -
+2025-08-21 22:22:50,580 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 22:22:50] "GET /static/qr.png HTTP/1.1" 200 -
+2025-08-21 22:22:52,428 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 22:22:52] "GET /live HTTP/1.1" 200 -
+2025-08-21 22:25:28,425 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 22:25:30,687 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:25:33,018 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:25:33,122 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:25:33,181 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:26:34,120 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 22:26:34,437 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:26:36,252 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:26:36,360 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:26:36,403 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:29:23,824 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 22:29:24,959 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:29:26,972 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:29:27,119 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:29:27,163 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:31:24,589 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 22:31:25,196 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:31:28,227 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:31:28,387 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:31:28,438 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:31:41,177 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 22:31:41] "GET /live HTTP/1.1" 200 -
+2025-08-21 22:31:57,570 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 22:31:57] "GET /live HTTP/1.1" 200 -
+2025-08-21 22:32:49,825 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 22:32:49] "[33mGET /undefined HTTP/1.1[0m" 404 -
+2025-08-21 22:33:09,414 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 22:33:10,274 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:33:13,720 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:33:13,905 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:33:14,003 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 22:49:53,809 - __main__ - INFO - Generated QR code with URL: http://172.27.160.1:5000/live
+2025-08-21 22:49:54,387 - __main__ - INFO - Generated QR code for URL: http://172.27.160.1:5000/live
+2025-08-21 22:49:54,417 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 22:49:54] "GET / HTTP/1.1" 200 -
+2025-08-21 22:49:54,730 - werkzeug - INFO - 192.168.7.5 - - [21/Aug/2025 22:49:54] "GET /static/qr.png HTTP/1.1" 200 -
+2025-08-21 22:49:57,627 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 22:49:57] "GET /live HTTP/1.1" 200 -
+2025-08-21 22:57:26,226 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 22:57:26] "GET /live HTTP/1.1" 200 -
+2025-08-21 22:58:29,542 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:58:31,147 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.7.5:5000
+2025-08-21 22:58:31,148 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 22:58:31,162 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 22:58:33,012 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 22:58:33,093 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 22:58:33,114 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 23:00:32,089 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 23:00:32,312 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 23:00:34,803 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 23:00:34,889 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 23:00:34,907 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 23:03:06,086 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 23:03:07,062 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 23:03:10,976 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 23:03:11,101 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 23:03:11,140 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 23:03:32,263 - werkzeug - INFO -  * Detected change in 'C:\\Users\\kamle\\.vscode\\Internship-Project\\WebRtc\\ws_server.py', reloading
+2025-08-21 23:03:32,926 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 23:03:36,617 - __main__ - INFO - Starting server on 0.0.0.0:5000
+2025-08-21 23:03:36,731 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 23:03:36,760 - werkzeug - INFO -  * Debugger PIN: 129-760-759
+2025-08-21 23:06:46,690 - __main__ - INFO - Generated QR code with URL: http://172.27.160.1:5000/live
+2025-08-21 23:06:47,224 - __main__ - INFO - Generated QR code for URL: http://172.27.160.1:5000/live
+2025-08-21 23:06:47,508 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 23:06:47] "GET / HTTP/1.1" 200 -
+2025-08-21 23:06:48,330 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 23:06:48] "GET /static/qr.png HTTP/1.1" 200 -
+2025-08-21 23:06:48,677 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 23:06:48] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-21 23:06:50,682 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 23:06:50] "GET /live HTTP/1.1" 200 -
+2025-08-21 23:07:37,165 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 23:07:37] "GET /live HTTP/1.1" 200 -
+2025-08-21 23:08:57,885 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 23:08:57] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-21 23:10:17,657 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 23:10:17] "GET /live HTTP/1.1" 200 -
+2025-08-21 23:10:34,859 - werkzeug - INFO - 172.27.160.1 - - [21/Aug/2025 23:10:34] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -

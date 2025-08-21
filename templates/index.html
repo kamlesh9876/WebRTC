@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Object Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .qr-container {
+            transition: all 0.3s ease;
+        }
+        .qr-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .status-dot.connected {
+            background-color: #10b981;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <div class="flex-grow container mx-auto px-4 py-12">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Real-Time Object Detection</h1>
+            <p class="text-lg text-gray-600">Experience real-time object detection using YOLO model through your browser</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-8 max-w-md mx-auto">
+            <h2 class="text-2xl font-semibold text-center text-gray-800 mb-6">Scan to Connect</h2>
+            <p class="text-gray-600 text-center mb-6">Use your mobile device to scan the QR code below</p>
+            
+            <div class="qr-container bg-white p-6 rounded-lg shadow-inner border-2 border-dashed border-gray-200 mb-6">
+                <img src="{{ qr_url }}" alt="QR Code" class="w-full h-auto mx-auto" id="qr-code" onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text x=\'50%\' y=\'50%\' font-size=\'10\' text-anchor=\'middle\' dominant-baseline=\'middle\'>QR Code not available</text></svg>'">
+            </div>
+            
+            <div class="relative bg-gray-50 rounded-lg p-3 mb-6 border border-gray-200">
+                <p class="text-sm font-mono text-gray-700 break-all pr-8">{{ url }}</p>
+                <button id="copy-btn" class="absolute right-2 top-2 p-1 text-gray-400 hover:text-gray-600 transition-colors" 
+                        title="Copy URL">
+                    <i class="far fa-copy"></i>
+                </button>
+            </div>
+            
+            <a href="{{ url }}" 
+               class="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 transform hover:-translate-y-0.5"
+               target="_blank">
+                <i class="fas fa-external-link-alt"></i>
+                Open Live Detection
+            </a>
+            
+            <div class="mt-4 flex items-center justify-center text-sm text-gray-500">
+                <span class="status-dot"></span>
+                <span id="status-text">Ready to connect</span>
+            </div>
+        </div>
+
+        <div class="mt-12 max-w-2xl mx-auto">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center justify-center gap-2">
+                <i class="fas fa-info-circle text-indigo-500"></i>
+                How to use:
+            </h3>
+            <ol class="space-y-3 text-gray-600">
+                <li class="flex items-start gap-3">
+                    <span class="bg-indigo-100 text-indigo-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-medium flex-shrink-0">1</span>
+                    <span>Scan the QR code with your mobile device's camera or a QR code scanner app</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="bg-indigo-100 text-indigo-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-medium flex-shrink-0">2</span>
+                    <span>Alternatively, click the button above to open the live detection in your current browser</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="bg-indigo-100 text-indigo-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-medium flex-shrink-0">3</span>
+                    <span>Grant camera permissions when prompted</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="bg-indigo-100 text-indigo-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-medium flex-shrink-0">4</span>
+                    <span>View real-time object detection in action!</span>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-gray-200 py-6">
+        <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2023 Real-Time Object Detection System | Built with YOLO and WebRTC</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Copy URL to clipboard
+            const copyBtn = document.getElementById('copy-btn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function() {
+                    const url = '{{ url }}';
+                    navigator.clipboard.writeText(url).then(() => {
+                        const icon = copyBtn.querySelector('i');
+                        const originalClass = icon.className;
+                        icon.className = 'fas fa-check';
+                        copyBtn.title = 'Copied!';
+                        setTimeout(() => {
+                            icon.className = originalClass;
+                            copyBtn.title = 'Copy URL';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy URL: ', err);
+                    });
+                });
+            }
+
+            // Check WebSocket connection status
+            const statusDot = document.querySelector('.status-dot');
+            const statusText = document.getElementById('status-text');
+            
+            function checkWebSocket() {
+                const ws = new WebSocket(`ws://${window.location.hostname}:8765`);
+                
+                ws.onopen = () => {
+                    statusDot.classList.add('connected');
+                    statusText.textContent = 'Connected';
+                    ws.close();
+                };
+                
+                ws.onerror = () => {
+                    statusDot.classList.remove('connected');
+                    statusText.textContent = 'Server not available';
+                };
+            }
+            
+            // Check connection status every 5 seconds
+            checkWebSocket();
+            setInterval(checkWebSocket, 5000);
+        });
+    </script>
+</body>
+</html>
